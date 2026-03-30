@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>工夫茶舍 Gong Fu Teahouse — Since 1961</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0A0A0A;
+      --surface: #111111;
+      --surface2: #1A1A1A;
+      --text: #F5F0E8;
+      --text-muted: #8A8070;
+      --border: rgba(201,168,76,0.15);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Helvetica Neue', -apple-system, 'PingFang HK', sans-serif;
+      overflow-x: hidden;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 20px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { color: var(--gold); font-size: 18px; letter-spacing: 0.1em; font-weight: 300; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; letter-spacing: 0.05em; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--dark);
+      padding: 10px 24px; border-radius: 4px;
+      text-decoration: none; font-size: 14px; font-weight: 500;
+      letter-spacing: 0.05em; transition: background 0.3s;
+    }
+    .nav-cta:hover { background: var(--gold-light); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 12px; letter-spacing: 0.2em;
+      padding: 6px 20px; border-radius: 100px;
+      margin-bottom: 32px;
+      background: rgba(201,168,76,0.05);
+    }
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 200; letter-spacing: -0.02em;
+      line-height: 1.05; margin-bottom: 16px;
+      color: var(--text);
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(14px, 2vw, 18px);
+      color: var(--text-muted); letter-spacing: 0.15em;
+      margin-bottom: 48px; font-weight: 300;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .btn-primary {
+      background: var(--gold); color: var(--dark);
+      padding: 16px 40px; border-radius: 4px;
+      text-decoration: none; font-size: 15px; font-weight: 500;
+      letter-spacing: 0.05em; transition: all 0.3s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1px solid var(--border); color: var(--text);
+      padding: 16px 40px; border-radius: 4px;
+      text-decoration: none; font-size: 15px;
+      letter-spacing: 0.05em; transition: all 0.3s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-year {
+      position: absolute; bottom: 48px;
+      font-size: 120px; font-weight: 700;
+      color: rgba(201,168,76,0.04); letter-spacing: -0.05em;
+      pointer-events: none; user-select: none;
+    }
+
+    /* STORY */
+    .section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px; letter-spacing: 0.3em;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .section-title {
+      font-size: clamp(32px, 4vw, 56px);
+      font-weight: 200; letter-spacing: -0.02em;
+      line-height: 1.1; margin-bottom: 24px;
+    }
+    .section-body {
+      font-size: 17px; color: var(--text-muted);
+      line-height: 1.8; max-width: 640px;
+    }
+    .divider {
+      width: 100%; height: 1px;
+      background: var(--border); margin: 0;
+    }
+
+    /* TEA GRID */
+    .tea-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2px; margin-top: 64px;
+    }
+    .tea-card {
+      background: var(--surface);
+      padding: 48px 36px;
+      border: 1px solid var(--border);
+      transition: all 0.4s;
+      position: relative; overflow: hidden;
+    }
+    .tea-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.4s;
+    }
+    .tea-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+    .tea-card:hover::after { opacity: 1; }
+    .tea-icon { font-size: 32px; margin-bottom: 20px; }
+    .tea-name { font-size: 20px; font-weight: 300; margin-bottom: 8px; letter-spacing: 0.02em; }
+    .tea-name-en { font-size: 12px; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 16px; }
+    .tea-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+    .tea-price { margin-top: 24px; font-size: 18px; color: var(--gold); font-weight: 300; }
+
+    /* STATS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border);
+      margin-top: 80px;
+    }
+    .stat {
+      background: var(--dark);
+      padding: 48px 40px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 56px; font-weight: 200;
+      color: var(--gold); letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 13px; color: var(--text-muted);
+      letter-spacing: 0.1em; margin-top: 12px;
+    }
+
+    /* LOCATION */
+    .location-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      padding: 120px 48px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .location-info { }
+    .location-detail {
+      display: flex; gap: 16px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .location-detail:first-of-type { border-top: 1px solid var(--border); }
+    .loc-label { font-size: 12px; color: var(--gold); letter-spacing: 0.1em; width: 80px; flex-shrink: 0; padding-top: 2px; }
+    .loc-value { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+    .map-placeholder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      aspect-ratio: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: var(--text-muted); font-size: 14px; gap: 12px;
+    }
+    .map-icon { font-size: 40px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo { color: var(--gold); font-size: 16px; letter-spacing: 0.1em; font-weight: 300; }
+    .footer-text { font-size: 13px; color: var(--text-muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* FORM BADGE */
+    .form-badge {
+      position: fixed; bottom: 24px; right: 24px;
+      background: rgba(10,10,10,0.9);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      padding: 12px 20px; border-radius: 100px;
+      font-size: 12px; color: var(--text-muted);
+      letter-spacing: 0.05em; z-index: 99;
+      text-decoration: none; transition: all 0.3s;
+    }
+    .form-badge span { color: var(--gold); }
+    .form-badge:hover { border-color: var(--gold); color: var(--text); }
+
+    @media (max-width: 768px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .section { padding: 80px 24px; }
+      .stats-row { grid-template-columns: 1fr; }
+      .location-block { grid-template-columns: 1fr; padding: 80px 24px; }
+      .map-placeholder { display: none; }
+      footer { padding: 32px 24px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">工夫茶舍</div>
+    <ul class="nav-links">
+      <li><a href="#story">關於我們</a></li>
+      <li><a href="#teas">茶品</a></li>
+      <li><a href="#visit">到訪</a></li>
+    </ul>
+    <a href="https://wa.me/85200000000" class="nav-cta">立即訂購</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">SINCE 1961 · 六十年香港茶道</div>
+    <h1>工夫茶舍<br><span>Gong Fu Teahouse</span></h1>
+    <p class="hero-sub">劉裕發茶莊 · 第二代傳承 · AIRSIDE 啟德</p>
+    <div class="hero-btns">
+      <a href="#teas" class="btn-primary">探索茶品</a>
+      <a href="#visit" class="btn-secondary">前往茶舍</a>
+    </div>
+    <div class="hero-year">1961</div>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="section" id="story">
+    <p class="section-label">Our Story · 我們的故事</p>
+    <h2 class="section-title">六十年，<br>一壺茶的堅持</h2>
+    <p class="section-body">1961年，劉國浩先生於香港創立劉裕發茶莊，以匠人之心甄選中國各地名茶。六十年後，第二代傳人承繼父志，將工夫茶文化帶入現代香港，於啟德 AIRSIDE 設立工夫茶舍，讓每一位到訪的客人，都能在繁忙都市中感受片刻寧靜與茶香。</p>
+
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-num">60+</div>
+        <div class="stat-label">年傳承歷史</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">精選茶品種類</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">代匠人傳承</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section" id="teas">
+    <p class="section-label">Our Teas · 精選茶品</p>
+    <h2 class="section-title">每一片茶葉，<br>都有它的故事</h2>
+    <div class="tea-grid">
+      <div class="tea-card">
+        <div class="tea-icon">🍃</div>
+        <div class="tea-name">大紅袍</div>
+        <div class="tea-name-en">DA HONG PAO</div>
+        <p class="tea-desc">武夷山岩茶之王，岩骨花香，回甘持久，每一口都是千年茶道精髓。</p>
+        <div class="tea-price">HK$180 / 50g</div>
+      </div>
+      <div class="tea-card">
+        <div class="tea-icon">🌸</div>
+        <div class="tea-name">鐵觀音</div>
+        <div class="tea-name-en">TIE GUAN YIN</div>
+        <p class="tea-desc">安溪名茶，蘭花清香，滋味醇厚，七泡有餘香，最宜工夫沖泡。</p>
+        <div class="tea-price">HK$120 / 50g</div>
+      </div>
+      <div class="tea-card">
+        <div class="tea-icon">🏔️</div>
+        <div class="tea-name">龍井</div>
+        <div class="tea-name-en">LONG JING</div>
+        <p class="tea-desc">西湖龍井，色綠、香郁、味甘、形美，中國十大名茶之首，清明前採製。</p>
+        <div class="tea-price">HK$160 / 50g</div>
+      </div>
+      <div class="tea-card">
+        <div class="tea-icon">🌿</div>
+        <div class="tea-name">普洱</div>
+        <div class="tea-name-en">PU-ERH</div>
+        <p class="tea-desc">雲南陳年普洱，越陳越香，醇厚甘滑，養胃暖身，收藏家首選。</p>
+        <div class="tea-price">HK$220 / 50g</div>
+      </div>
+      <div class="tea-card">
+        <div class="tea-icon">☁️</div>
+        <div class="tea-name">白毫銀針</div>
+        <div class="tea-name-en">SILVER NEEDLE</div>
+        <p class="tea-desc">福鼎白茶之冠，芽頭肥壯，毫香清鮮，湯色淺黃，清甜爽口。</p>
+        <div class="tea-price">HK$280 / 50g</div>
+      </div>
+      <div class="tea-card">
+        <div class="tea-icon">🔥</div>
+        <div class="tea-name">正山小種</div>
+        <div class="tea-name-en">LAPSANG SOUCHONG</div>
+        <p class="tea-desc">世界紅茶鼻祖，松煙香獨特，桂圓湯甜潤，征服無數西方茶客。</p>
+        <div class="tea-price">HK$140 / 50g</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="location-block" id="visit">
+    <div class="location-info">
+      <p class="section-label">Visit Us · 到訪茶舍</p>
+      <h2 class="section-title" style="margin-bottom:40px">歡迎蒞臨</h2>
+      <div class="location-detail">
+        <div class="loc-label">地址</div>
+        <div class="loc-value">啟德 AIRSIDE<br>B1/F B131號舖<br>香港九龍</div>
+      </div>
+      <div class="location-detail">
+        <div class="loc-label">營業時間</div>
+        <div class="loc-value">星期一至日<br>10:00 — 22:00</div>
+      </div>
+      <div class="location-detail">
+        <div class="loc-label">查詢</div>
+        <div class="loc-value">WhatsApp / 電話<br>+852 0000 0000</div>
+      </div>
+      <div class="location-detail">
+        <div class="loc-label">網購</div>
+        <div class="loc-value">HKTV Mall 有售<br>全港送貨</div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-icon">📍</div>
+      <div>AIRSIDE 啟德 B1/F B131</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <footer>
+    <div class="footer-logo">工夫茶舍 · Gong Fu Teahouse</div>
+    <div class="footer-text">© 2026 劉裕發茶莊 · 自1961年傳承</div>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/gongfuteahouse">Instagram</a>
+      <a href="https://teahouse.com.hk">官方網站</a>
+      <a href="https://wa.me/85200000000">WhatsApp</a>
+    </div>
+  </footer>
+
+  <a href="https://formhk.com" class="form-badge">Built by <span>FORM</span></a>
+
+  <script>
+    // Fade in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.tea-card, .stat, .section-title, .section-body').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(30px)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
